@@ -1,6 +1,5 @@
 // Lab 2 Schema
 
---- CREATE Table
 CREATE TABLE Employee (
     EID INT,
     EName VARCHAR(100),
@@ -10,7 +9,6 @@ CREATE TABLE Employee (
     City VARCHAR(100)
 );
 
---- INSERT Data
 INSERT INTO Employee VALUES
 (1, 'Nick', 'Male', '2013-01-01', 4000, 'London'),
 (2, 'Julian', 'Female', '2014-10-01', 3000, 'New York'),

@@ -20,3 +20,14 @@ INSERT INTO Employee VALUES
 (8, 'Emily', 'Female', '2015-01-01', 5500, 'New York'),
 (9, 'Michael', 'Male', NULL, 6500, 'London'),
 (10, 'John', 'Male', '2015-01-01', 8800, 'London');
+
+
+
+
+
+// lab 2 extra queries
+13. Update the city of the employee named 'Sara' to 'Paris' and increase her salary by 500. (Update two columns in one statement.) 
+14. Increase the salary of all female employees who live in New York or Sydney by 10%. 
+15. Set the JoiningDate to 01-JAN-2018 for all the employees whose JoiningDate is not available (NULL). 
+16. Delete the employees who live in London city and whose name starts with the letter ‘M’. 
+17. Make the EID column NOT NULL and add a PRIMARY KEY constraint named pk_Employee on it. Test the constraint by inserting a duplicate EID, then drop the constraint. 

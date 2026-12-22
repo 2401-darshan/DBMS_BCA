@@ -37,7 +37,9 @@ sc delete SQLTELEMETRY
 **Named instance** (replace `SQLEXPRESS` with your instance name)
 ```bat
 sc delete "MSSQL$SQLEXPRESS"
+sc delete "MSSQL$SQLEXPRESS01" (if multiple named instanced was installed)
 sc delete "SQLAgent$SQLEXPRESS"
+sc delete "SQLAgent$SQLEXPRESS01" (if multiple instanced was installed).
 sc delete "SQLTELEMETRY$SQLEXPRESS"
 ```
 

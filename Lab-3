@@ -1,0 +1,106 @@
+--Q1. Display total, average, maximum and minimum salaries from Person table.
+SELECT SUM(Salary) AS TotalSalary, AVG(Salary) AS AverageSalary,
+       MAX(Salary) AS MaximumSalary, MIN(Salary) AS MinimumSalary
+FROM Person;
+
+--Q2. Display total number of persons and total number of distinct departments in Person table.
+SELECT COUNT(*) AS TotalPersons, COUNT(DISTINCT DepartmanetID) AS TotalDepartments
+FROM Person;
+
+--Q3. Find average salary of persons who belong to Ahmedabad city.
+SELECT AVG(Salary) AS AverageSalary
+FROM Person
+WHERE City = 'Ahmedabad';
+
+--Q4. Display average salary of persons in each department from Person table.
+SELECT DepartmentID, AVG(Salary) AS AverageSalary
+FROM Person
+GROUP BY DepartmentID;
+
+--Q5. Find city and department-wise total, average and maximum salaries.
+SELECT
+    City,
+    DepartmentID,
+    SUM(Salary) AS TotalSalary,
+    AVG(Salary) AS AverageSalary,
+    MAX(Salary) AS MaximumSalary
+FROM Person
+GROUP BY City, DepartmentID;
+
+--Q6. Display cities having more than 3 persons.
+SELECT City, COUNT(*) AS TotalPersons
+FROM Person
+GROUP BY City
+HAVING COUNT(*) > 3;
+
+--Q7. Find all persons with their department name and code.
+SELECT P.PersonName, D.DepartmentName, D.DepartmentCode
+FROM Person P 
+LEFT JOIN Department D
+ON P.DepartmentID = D.DepartmentID;
+
+--Q8. Give department-wise maximum and minimum salary with department name.
+SELECT 
+    D.DepartmentName,
+    MAX(P.Salary) AS MaximumSalary,
+    MIN(P.Salary) AS MinimumSalary
+FROM Department D 
+JOIN Person P
+ON D.DepartmentID = P.DepartmentID
+GROUP BY D.DepartmentName;
+
+--Q9. Retrieve person name, salary and department name who belongs to Jamnagar city.
+SELECT P.PersonName, P.Salary, D.DepartmentName
+FROM Person P 
+JOIN Department D
+ON P.DepartmentID = D.DepartmentID
+WHERE P.City = 'Jamnagar';
+
+--Q10. List all departments who have no persons.
+SELECT D.*
+FROM Department D 
+LEFT JOIN Person P
+ON D.DepartmentID = P.DepartmentID
+WHERE P.PersonID IS NULL;
+
+--Q11. List department names in which more than two persons work.
+SELECT D.DepartmentName, COUNT(P.PersonID) AS TotalPersons
+FROM Department D 
+JOIN Person P
+ON D.DepartmentID = P.DepartmentID
+GROUP BY D.DepartmentName
+HAVING COUNT(P.PersonID) > 2;
+
+--Q12. Give 10% increment in Computer department employees' salary.
+UPDATE Person
+SET Salary = Salary * 1.10
+WHERE DepartmentID =  ( SELECT DepartmentID 
+		        FROM Department 
+			WHERE DepartmentName = 'Computer');
+
+--Q13. Using RIGHT JOIN, display each department name with the number of persons working in it. Display 0 for departments having no person.
+SELECT D.DepartmentName, COUNT(P.PersonID) AS TotalPersons
+FROM Person P 
+RIGHT JOIN Department D
+ON P.DepartmentID = D.DepartmentID
+GROUP BY D.DepartmentName;
+
+--Q14. Using SELF JOIN, display pairs of persons who live in the same city (PersonName1, PersonName2, City). Do not repeat the same pair twice.
+SELECT
+    P1.PersonName AS PersonName1,
+    P2.PersonName AS PersonName2,
+    P1.City
+FROM Person P1 
+JOIN Person P2
+ON P1.City = P2.City
+AND P1.PersonID < P2.PersonID; 
+--prevents duplicate pairs and avoids pairing a person with themselves.
+
+--Q15. Display the highest paid person of each department along with department name.
+SELECT D.DepartmentName, P.PersonName, P.Salary
+FROM Person P 
+JOIN Department D
+ON P.DepartmentID = D.DepartmentID
+WHERE P.Salary = (SELECT MAX(P1.Salary) 
+		FROM Person P1
+		WHERE P1.DepatmentID = P.DepartmentID);
